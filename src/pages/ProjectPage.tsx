@@ -103,7 +103,7 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
       title: 'GAPI / Fundação Aga Khan',
       tag: lang === 'pt' ? 'Projecto AgroVida' : 'AgroVida Project',
       location: lang === 'pt' ? 'Montepuez, Cabo Delgado' : 'Montepuez, Cabo Delgado',
-      image: '/lecasu/project-inhambane.jpg',
+      image: '/lecasu/gapi-aga-khan-incubox-exterior.jpg',
       stat1Value: '6.2 kWp',
       stat1Label: lang === 'pt' ? 'Potência solar' : 'Solar capacity',
       stat2Value: '400 Ah',
@@ -116,7 +116,7 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
       title: 'FDC — Fundação para o Desenvolvimento Comunitário',
       tag: lang === 'pt' ? 'Irrigação Solar' : 'Solar Irrigation',
       location: lang === 'pt' ? 'Gaza, Distrito de Guijá' : 'Guijá District, Gaza',
-      image: '/lecasu/project-extra-2.jpeg',
+      image: '/lecasu/fdc-guija-irrigacao-solar-array.jpg',
       stat1Value: '2 x 5 kWp',
       stat1Label: lang === 'pt' ? 'Sistemas solares' : 'Solar systems',
       stat2Value: '2',
@@ -206,33 +206,25 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
                   <div key={proj.id} className="md:column-6">
                     <div
                       onClick={() => handleProjectClick(proj.id)}
-                      className="reveal-item group relative rounded-2xl overflow-hidden shadow-lg border-b-6 border-primary min-h-[500px] w-full flex flex-col justify-end bg-darker cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-[1.01]"
+                      className="reveal-item relative rounded-2xl overflow-hidden shadow-lg border-b-6 border-primary min-h-[500px] w-full flex flex-col justify-end bg-darker cursor-pointer"
                     >
                       {/* Background Image formatted to 100% fill the card */}
                       <img
                         alt={proj.title}
-                        className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                        className="absolute inset-0 w-full h-full object-cover object-center"
                         src={proj.image}
                       />
                       {/* Dark Gradient Overlay for consistent readability */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/65 to-black/20 pointer-events-none group-hover:via-[#0f0f0f]/75 transition-colors"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/65 to-black/20 pointer-events-none"></div>
 
                       {/* Content pinned to bottom with consistent height and padding */}
                       <div className="relative z-10 p-7 lg:p-8 flex flex-col justify-end w-full">
-                        <div className="mb-3 flex items-center justify-between gap-2">
+                        <div className="mb-3 flex items-center gap-2">
                           <span className="inline-block px-3 py-1 rounded-full bg-primary/25 border border-primary/40 text-primary-light text-xs font-semibold tracking-wider backdrop-blur-md">
                             {proj.tag}
                           </span>
-                          <span className="text-xs text-white/80 font-medium group-hover:text-primary-light transition-colors flex items-center gap-1">
-                            <span>{lang === 'pt' ? 'Ver detalhes e galeria' : 'View details & gallery'}</span>
-                            <span className="size-6 rounded-full bg-black/70 flex items-center justify-center text-white shrink-0 group-hover:bg-primary transition-colors">
-                              <svg className="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                              </svg>
-                            </span>
-                          </span>
                         </div>
-                        <h3 className="text-2xl lg:text-3xl leading-snug font-bold text-white mb-1 line-clamp-2 group-hover:text-primary-light transition-colors">
+                        <h3 className="text-2xl lg:text-3xl leading-snug font-bold text-white mb-1 line-clamp-2">
                           {proj.title}
                         </h3>
                         <p className="text-sm text-white/75 mb-5 line-clamp-1">

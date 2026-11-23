@@ -539,7 +539,7 @@ export const projectsData: Record<string, ProjectDetail> = {
     year: '2023',
     category: 'Desenvolvimento Rural & Agro-Solar',
     categoryEn: 'Rural Development & Agro-Solar',
-    coverImage: '/lecasu/project-inhambane.jpg',
+    coverImage: '/lecasu/gapi-aga-khan-incubox-exterior.jpg',
     stat1Value: '6.2 kWp',
     stat1Label: 'Potência Fotovoltaica',
     stat1LabelEn: 'Solar PV Capacity',
@@ -603,19 +603,19 @@ export const projectsData: Record<string, ProjectDetail> = {
     ],
     gallery: [
       {
-        src: '/lecasu/project-inhambane.jpg',
-        caption: 'Central solar de 6,2 kWp instalada em Montepuez para o projecto AgroVida',
-        captionEn: '6.2 kWp solar installation in Montepuez for the AgroVida project'
+        src: '/lecasu/gapi-aga-khan-incubox-exterior.jpg',
+        caption: 'Módulos solares fotovoltaicos sobre a cobertura da unidade INCUBOX em Montepuez',
+        captionEn: 'Solar PV modules mounted on the canopy rooftop of the INCUBOX hub in Montepuez'
       },
       {
-        src: '/lecasu/incubox-inverter.jpeg',
-        caption: 'Inversores e equipamentos de conversão de energia com proteções elétricas',
-        captionEn: 'Inverters and power conversion equipment with circuit protections'
+        src: '/lecasu/gapi-aga-khan-inverter-batteries.jpg',
+        caption: 'Inversor solar híbrido, quadro combinador DC e banco de baterias de 400Ah',
+        captionEn: 'Hybrid solar inverter, DC combiner box, and 400Ah deep-cycle battery bank'
       },
       {
-        src: '/lecasu/skm-gallery-electrical.jpg',
-        caption: 'Quadro elétrico principal e ligação ao banco de baterias de 400Ah',
-        captionEn: 'Main distribution board and connection to 400Ah battery storage'
+        src: '/lecasu/gapi-aga-khan-control-room.jpg',
+        caption: 'Sala técnica de controlo de energia com equipamento de rede e comutação',
+        captionEn: 'Technical power control room with network rack, inverter, and storage'
       }
     ]
   },
@@ -631,7 +631,7 @@ export const projectsData: Record<string, ProjectDetail> = {
     year: '2024',
     category: 'Água & Irrigação Solar',
     categoryEn: 'Water & Solar Irrigation',
-    coverImage: '/lecasu/project-extra-2.jpeg',
+    coverImage: '/lecasu/fdc-guija-irrigacao-solar-array.jpg',
     stat1Value: '2 x 5 kWp',
     stat1Label: 'Potência Solar de Bombeamento',
     stat1LabelEn: 'Solar Pumping Power',
@@ -695,19 +695,19 @@ export const projectsData: Record<string, ProjectDetail> = {
     ],
     gallery: [
       {
-        src: '/lecasu/project-extra-2.jpeg',
-        caption: 'Sistema de irrigação solar fotovoltaica instalado no Distrito de Guijá',
-        captionEn: 'Solar PV irrigation system deployed in Guijá District'
+        src: '/lecasu/fdc-guija-irrigacao-solar-array.jpg',
+        caption: 'Central solar fotovoltaica para bombeamento de irrigação sobre pilares em Guijá',
+        captionEn: 'Solar PV array for irrigation water pumping elevated on concrete pillars in Guijá'
       },
       {
-        src: '/lecasu/service-eaas.jpeg',
-        caption: 'Módulos solares e estrutura de fixação em campo agrícola',
-        captionEn: 'Solar modules and mounting structure in agricultural field'
+        src: '/lecasu/fdc-guija-irrigacao-solar-front.jpg',
+        caption: 'Módulos solares fotovoltaicos montados em campo agrícola preparado para cultivo',
+        captionEn: 'Photovoltaic solar modules installed across farmland ready for cultivation'
       },
       {
-        src: '/lecasu/solar-site.jpeg',
-        caption: 'Inspeção técnica e comissionamento do sistema de bombeamento de água',
-        captionEn: 'Technical inspection and commissioning of the solar water pumping system'
+        src: '/lecasu/fdc-guija-irrigacao-solar-control-box.jpg',
+        caption: 'Estrutura posterior em alumínio e caixa de comando/proteção solar VFD das bombas',
+        captionEn: 'Rear aluminum mounting structure and solar VFD pump control and protection box'
       }
     ]
   },
