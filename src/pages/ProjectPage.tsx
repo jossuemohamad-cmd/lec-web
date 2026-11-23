@@ -48,8 +48,8 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
     },
     {
       id: 'incubox-2',
-      title: 'INCUBOX 2 (GAPI)',
-      tag: lang === 'pt' ? 'Híbrido isolado da rede' : 'Off-grid hybrid',
+      title: 'GAPI - INCUBOX 2',
+      tag: 'INCUBOX 2',
       location: 'Cabo Delgado, Nampula & Niassa',
       image: '/lecasu/official-project-incubox.jpeg',
       stat1Value: '68.2 kWp',
@@ -87,9 +87,9 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
     },
     {
       id: 'gapi-agrovida-cabo-delgado',
-      title: 'GAPI, Sociedade de Investimentos',
+      title: 'GAPI',
       tag: lang === 'pt' ? 'Projecto AgroVida' : 'AgroVida Project',
-      location: lang === 'pt' ? 'Cabo Delgado' : 'Cabo Delgado',
+      location: lang === 'pt' ? 'Pemba Cabo - Delgado, Moçambique' : 'Pemba, Cabo Delgado, Mozambique',
       image: '/lecasu/gapi-agrovida-cabin-solar.jpg',
       stat1Value: '6.2 kWp',
       stat1Label: lang === 'pt' ? 'Potência solar' : 'Solar capacity',

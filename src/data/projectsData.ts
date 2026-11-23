@@ -151,13 +151,13 @@ export const projectsData: Record<string, ProjectDetail> = {
 
   'incubox-2': {
     id: 'incubox-2',
-    title: 'INCUBOX 2 (GAPI)',
-    tag: 'Híbrido isolado da rede',
-    tagEn: 'Off-grid Hybrid Solar',
+    title: 'GAPI - INCUBOX 2',
+    tag: 'INCUBOX 2',
+    tagEn: 'INCUBOX 2',
     location: 'Cabo Delgado, Nampula & Niassa',
     locationEn: 'Cabo Delgado, Nampula & Niassa',
     client: 'GAPI / Programa INCUBOX',
-    year: '2024 - 2026',
+    year: '2025',
     category: 'Electrificação Rural & Impacto Social',
     categoryEn: 'Rural Electrification & Social Impact',
     coverImage: '/lecasu/official-project-incubox.jpeg',
@@ -438,12 +438,12 @@ export const projectsData: Record<string, ProjectDetail> = {
 
   'gapi-agrovida-cabo-delgado': {
     id: 'gapi-agrovida-cabo-delgado',
-    title: 'GAPI, Sociedade de Investimentos',
+    title: 'GAPI',
     tag: 'Projecto AgroVida / 6,2 kWp',
     tagEn: 'AgroVida Solar Project / 6.2 kWp',
-    location: 'Cabo Delgado, Moçambique',
-    locationEn: 'Cabo Delgado, Mozambique',
-    client: 'GAPI, Sociedade de Investimentos',
+    location: 'Pemba Cabo - Delgado, Moçambique',
+    locationEn: 'Pemba, Cabo Delgado, Mozambique',
+    client: 'GAPI',
     year: '2026',
     category: 'Agrícola & Desenvolvimento',
     categoryEn: 'Agriculture & Community Development',
@@ -487,8 +487,8 @@ export const projectsData: Record<string, ProjectDetail> = {
       {
         label: 'Capacidade Solar (DC)',
         labelEn: 'Solar DC Capacity',
-        value: '6.2 kWp com módulos fotovoltaicos Tier-1 de alta eficiência',
-        valueEn: '6.2 kWp with high-efficiency Tier-1 solar modules'
+        value: '6.2 kWp',
+        valueEn: '6.2 kWp'
       },
       {
         label: 'Armazenamento',
@@ -505,8 +505,8 @@ export const projectsData: Record<string, ProjectDetail> = {
       {
         label: 'Localização',
         labelEn: 'Location',
-        value: 'Cabo Delgado, Moçambique',
-        valueEn: 'Cabo Delgado, Mozambique'
+        value: 'Pemba Cabo - Delgado, Moçambique',
+        valueEn: 'Pemba, Cabo Delgado, Mozambique'
       }
     ],
     gallery: [
