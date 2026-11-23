@@ -539,7 +539,7 @@ export const projectsData: Record<string, ProjectDetail> = {
     year: '2023',
     category: 'Desenvolvimento Rural & Agro-Solar',
     categoryEn: 'Rural Development & Agro-Solar',
-    coverImage: '/lecasu/gapi-aga-khan-incubox-exterior.jpg',
+    coverImage: '/lecasu/gapi-aga-khan-incubox-team.jpg',
     stat1Value: '6.2 kWp',
     stat1Label: 'Potência Fotovoltaica',
     stat1LabelEn: 'Solar PV Capacity',
@@ -603,19 +603,19 @@ export const projectsData: Record<string, ProjectDetail> = {
     ],
     gallery: [
       {
-        src: '/lecasu/gapi-aga-khan-incubox-exterior.jpg',
-        caption: 'Módulos solares fotovoltaicos sobre a cobertura da unidade INCUBOX em Montepuez',
-        captionEn: 'Solar PV modules mounted on the canopy rooftop of the INCUBOX hub in Montepuez'
+        src: '/lecasu/gapi-aga-khan-incubox-team.jpg',
+        caption: 'Equipa técnica e beneficiários em frente à unidade modular INCUBOX em Montepuez',
+        captionEn: 'Technical engineering team and beneficiaries in front of the INCUBOX hub in Montepuez'
       },
       {
-        src: '/lecasu/gapi-aga-khan-inverter-batteries.jpg',
-        caption: 'Inversor solar híbrido, quadro combinador DC e banco de baterias de 400Ah',
-        captionEn: 'Hybrid solar inverter, DC combiner box, and 400Ah deep-cycle battery bank'
+        src: '/lecasu/gapi-aga-khan-incubox-exterior-angle.jpg',
+        caption: 'Vista em perspectiva exterior da cabine com cobertura solar fotovoltaica',
+        captionEn: 'Perspective exterior view of the solar-powered modular cabin'
       },
       {
-        src: '/lecasu/gapi-aga-khan-control-room.jpg',
-        caption: 'Sala técnica de controlo de energia com equipamento de rede e comutação',
-        captionEn: 'Technical power control room with network rack, inverter, and storage'
+        src: '/lecasu/gapi-aga-khan-inverter-room.jpg',
+        caption: 'Inversor solar híbrido, quadros elétricos de comando e banco de baterias de 400Ah',
+        captionEn: 'Hybrid solar inverter, electrical distribution switchgear, and 400Ah battery storage bank'
       }
     ]
   },

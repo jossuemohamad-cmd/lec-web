@@ -103,7 +103,7 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
       title: 'GAPI / Fundação Aga Khan',
       tag: lang === 'pt' ? 'Projecto AgroVida' : 'AgroVida Project',
       location: lang === 'pt' ? 'Montepuez, Cabo Delgado' : 'Montepuez, Cabo Delgado',
-      image: '/lecasu/gapi-aga-khan-incubox-exterior.jpg',
+      image: '/lecasu/gapi-aga-khan-incubox-team.jpg',
       stat1Value: '6.2 kWp',
       stat1Label: lang === 'pt' ? 'Potência solar' : 'Solar capacity',
       stat2Value: '400 Ah',
