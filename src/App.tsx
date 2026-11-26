@@ -11,7 +11,7 @@ import { MaintenancePage } from './pages/MaintenancePage';
 
 export function App() {
   // Flag para colocar o site em manutenção
-  const isMaintenanceMode = false;
+  const isMaintenanceMode = true;
 
   if (isMaintenanceMode) {
     return <MaintenancePage />;
