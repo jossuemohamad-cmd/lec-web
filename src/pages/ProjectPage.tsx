@@ -1,4 +1,5 @@
 import { useLanguage } from '../i18n/LanguageContext';
+import { useSiteContent } from '../context/ContentContext';
 
 interface ProjectPageProps {
   onNavigate: (page: string, context?: string) => void;
@@ -23,6 +24,7 @@ interface Project {
 export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: ProjectPageProps) {
   void onOpenQuote;
   const { lang, t } = useLanguage();
+  const { projects, banners } = useSiteContent();
 
   const handleProjectClick = (projectId: string) => {
     if (onSelectProject) {
@@ -32,112 +34,19 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
     }
   };
 
-  const currentProjects: Project[] = [
-    {
-      id: 'skm-engineering',
-      title: 'SKM Engineering',
-      tag: lang === 'pt' ? 'Solar C&I ligado à rede' : 'Grid-tied C&I',
-      location: lang === 'pt' ? 'Maputo, Moçambique' : 'Maputo, Mozambique',
-      image: '/lecasu/official-project-skm.jpg',
-      stat1Value: '80 kWp',
-      stat1Label: lang === 'pt' ? 'Capacidade' : 'Capacity',
-      stat2Value: lang === 'pt' ? 'Sincronismo diesel' : 'Diesel sync',
-      stat2Label: lang === 'pt' ? 'Integração gerador' : 'Generator integration',
-      stat3Value: '65%',
-      stat3Label: lang === 'pt' ? 'Poupança diesel' : 'Fuel displacement'
-    },
-    {
-      id: 'incubox-2',
-      title: 'GAPI - INCUBOX 2',
-      tag: 'INCUBOX 2',
-      location: 'Cabo Delgado, Nampula & Niassa',
-      image: '/lecasu/official-project-incubox.jpeg',
-      stat1Value: '68.2 kWp',
-      stat1Label: lang === 'pt' ? 'Capacidade total' : 'Total capacity',
-      stat2Value: lang === 'pt' ? '11 cabines' : '11 cabins',
-      stat2Label: lang === 'pt' ? 'Unidades solares' : 'Solar units',
-      stat3Value: '100%',
-      stat3Label: lang === 'pt' ? 'Autonomia energética' : 'Energy autonomy'
-    },
-    {
-      id: 'ijcsud-sistemas-fotovoltaicos',
-      title: 'Igreja de Jesus Cristo dos Santos dos Últimos dias - Capela da Machava',
-      tag: lang === 'pt' ? 'Fotovoltaico com Armazenamento' : 'Solar PV & Storage',
-      location: lang === 'pt' ? 'Província de Maputo' : 'Maputo Province',
-      image: '/lecasu/machava-capela-solar-aerial-overview.jpg',
-      stat1Value: '3 x 12 kWp',
-      stat1Label: lang === 'pt' ? 'Capacidade solar' : 'Solar capacity',
-      stat2Value: '20 kWh',
-      stat2Label: lang === 'pt' ? 'Armazenamento' : 'Battery storage',
-      stat3Value: '2025',
-      stat3Label: lang === 'pt' ? 'Ano de conclusão' : 'Year completed'
-    },
-    {
-      id: 'ijcsud-projectos-residenciais',
-      title: 'Igreja de Jesus Cristo dos Santos dos Últimos dias - Capela de Matola-Gare',
-      tag: lang === 'pt' ? 'Estudos & Projetos Executivos' : 'Executive Design',
-      location: lang === 'pt' ? 'Cidade de Maputo' : 'Maputo City',
-      image: '/lecasu/matola-gare-capela-solar-aerial.jpg',
-      stat1Value: '10',
-      stat1Label: lang === 'pt' ? 'Residências' : 'Dwellings',
-      stat2Value: '100%',
-      stat2Label: lang === 'pt' ? 'Projeto executivo' : 'Executive design',
-      stat3Value: '2025',
-      stat3Label: lang === 'pt' ? 'Ano de projeto' : 'Project year'
-    },
-    {
-      id: 'gapi-agrovida-cabo-delgado',
-      title: 'GAPI',
-      tag: lang === 'pt' ? 'Projecto AgroVida' : 'AgroVida Project',
-      location: lang === 'pt' ? 'Pemba Cabo - Delgado, Moçambique' : 'Pemba, Cabo Delgado, Mozambique',
-      image: '/lecasu/gapi-agrovida-cabin-solar.jpg',
-      stat1Value: '6.2 kWp',
-      stat1Label: lang === 'pt' ? 'Potência solar' : 'Solar capacity',
-      stat2Value: 'BESS',
-      stat2Label: lang === 'pt' ? 'Armazenamento' : 'Battery storage',
-      stat3Value: '2026',
-      stat3Label: lang === 'pt' ? 'Ano de execução' : 'Execution year'
-    },
-    {
-      id: 'gapi-aga-khan-agrovida',
-      title: 'GAPI / Fundação Aga Khan',
-      tag: lang === 'pt' ? 'Projecto AgroVida' : 'AgroVida Project',
-      location: lang === 'pt' ? 'Montepuez, Cabo Delgado' : 'Montepuez, Cabo Delgado',
-      image: '/lecasu/gapi-aga-khan-incubox-team.jpg',
-      stat1Value: '6.2 kWp',
-      stat1Label: lang === 'pt' ? 'Potência solar' : 'Solar capacity',
-      stat2Value: '400 Ah',
-      stat2Label: lang === 'pt' ? 'Banco de baterias' : 'Battery bank',
-      stat3Value: '2023',
-      stat3Label: lang === 'pt' ? 'Ano de instalação' : 'Year installed'
-    },
-    {
-      id: 'fdc-irrigacao-solar-guija',
-      title: 'FDC — Fundação para o Desenvolvimento Comunitário',
-      tag: lang === 'pt' ? 'Irrigação Solar' : 'Solar Irrigation',
-      location: lang === 'pt' ? 'Gaza, Distrito de Guijá' : 'Guijá District, Gaza',
-      image: '/lecasu/fdc-guija-irrigacao-solar-array.jpg',
-      stat1Value: '2 x 5 kWp',
-      stat1Label: lang === 'pt' ? 'Sistemas solares' : 'Solar systems',
-      stat2Value: '2',
-      stat2Label: lang === 'pt' ? 'Beneficiários' : 'Beneficiaries',
-      stat3Value: '2024',
-      stat3Label: lang === 'pt' ? 'Ano de instalação' : 'Year installed'
-    },
-    {
-      id: 'quinta-namaacha',
-      title: 'Quinta - Namaacha',
-      tag: lang === 'pt' ? 'Solar Rural & Armazenamento' : 'Rural Solar PV & BESS',
-      location: lang === 'pt' ? 'Namaacha, Província de Maputo' : 'Namaacha, Maputo Province',
-      image: '/lecasu/quinta-namaacha-solar-aerial-wide.jpg',
-      stat1Value: '8 kWp',
-      stat1Label: lang === 'pt' ? 'Capacidade solar' : 'Solar capacity',
-      stat2Value: '15 kWh',
-      stat2Label: lang === 'pt' ? 'Armazenamento BESS' : 'Battery storage',
-      stat3Value: '100%',
-      stat3Label: lang === 'pt' ? 'Autonomia fora da rede' : 'Off-grid autonomy'
-    }
-  ];
+  const currentProjects: Project[] = projects.map((p) => ({
+    id: p.id,
+    title: p.title,
+    tag: lang === 'pt' ? p.tag : p.tagEn,
+    location: lang === 'pt' ? p.location : p.locationEn,
+    image: p.coverImage,
+    stat1Value: p.stat1Value,
+    stat1Label: lang === 'pt' ? p.stat1Label : p.stat1LabelEn,
+    stat2Value: p.stat2Value,
+    stat2Label: lang === 'pt' ? p.stat2Label : p.stat2LabelEn,
+    stat3Value: p.stat3Value,
+    stat3Label: lang === 'pt' ? p.stat3Label : p.stat3LabelEn,
+  }));
 
   return (
     <div>
@@ -149,7 +58,7 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
             width={1920}
             height={936}
             className="object-cover object-top w-full h-full"
-            src="/lecasu/hero-energy-v2.jpg"
+            src={banners.projects || "/lecasu/hero-energy-v2.jpg"}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f0f]/45 via-[#0f0f0f]/35 to-[#0f0f0f]/55"></div>
         </div>
@@ -201,12 +110,12 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
 
           <div className="section-content relative">
             <div className="container">
-              <div className="row gy-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                 {currentProjects.map((proj) => (
-                  <div key={proj.id} className="md:column-6">
+                  <div key={proj.id} className="w-full">
                     <div
                       onClick={() => handleProjectClick(proj.id)}
-                      className="reveal-item relative rounded-2xl overflow-hidden shadow-lg border-b-6 border-primary min-h-[500px] w-full flex flex-col justify-end bg-darker cursor-pointer"
+                      className="reveal-item relative rounded-[10px] overflow-hidden shadow-lg min-h-[460px] lg:min-h-[480px] w-full flex flex-col justify-end bg-darker cursor-pointer"
                     >
                       {/* Background Image formatted to 100% fill the card */}
                       <img
@@ -218,23 +127,23 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/65 to-black/20 pointer-events-none"></div>
 
                       {/* Content pinned to bottom with consistent height and padding */}
-                      <div className="relative z-10 p-7 lg:p-8 flex flex-col justify-end w-full">
-                        <div className="mb-3 flex items-center gap-2">
+                      <div className="relative z-10 p-[10px] sm:p-[12px] flex flex-col justify-end w-full">
+                        <div className="mb-2.5 flex items-center gap-2">
                           <span className="inline-block px-3 py-1 rounded-full bg-primary/25 border border-primary/40 text-primary-light text-xs font-semibold tracking-wider backdrop-blur-md">
                             {proj.tag}
                           </span>
                         </div>
-                        <h3 className="text-2xl lg:text-3xl leading-snug font-bold text-white mb-1 line-clamp-2">
+                        <h3 className="text-xl lg:text-2xl leading-snug font-bold text-white mb-1 line-clamp-2">
                           {proj.title}
                         </h3>
-                        <p className="text-sm text-white/75 mb-5 line-clamp-1">
+                        <p className="text-xs sm:text-sm text-white/75 mb-4 line-clamp-1">
                           {proj.location}
                         </p>
                         
                         {/* 3 Metric Stats with equal columns */}
-                        <div className="pt-4 border-t border-white/20 grid grid-cols-3 gap-2">
+                        <div className="pt-3.5 border-t border-white/20 grid grid-cols-3 gap-2">
                           <div>
-                            <div className="text-base lg:text-lg font-bold text-white truncate">
+                            <div className="text-sm lg:text-base font-bold text-white truncate">
                               {proj.stat1Value}
                             </div>
                             <div className="text-[10px] text-white/60 font-medium tracking-wider truncate">
@@ -242,7 +151,7 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
                             </div>
                           </div>
                           <div>
-                            <div className="text-base lg:text-lg font-bold text-white truncate">
+                            <div className="text-sm lg:text-base font-bold text-white truncate">
                               {proj.stat2Value}
                             </div>
                             <div className="text-[10px] text-white/60 font-medium tracking-wider truncate">
@@ -250,7 +159,7 @@ export function ProjectPage({ onNavigate, onOpenQuote, onSelectProject }: Projec
                             </div>
                           </div>
                           <div>
-                            <div className="text-base lg:text-lg font-bold text-white truncate">
+                            <div className="text-sm lg:text-base font-bold text-white truncate">
                               {proj.stat3Value}
                             </div>
                             <div className="text-[10px] text-white/60 font-medium tracking-wider truncate">

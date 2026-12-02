@@ -8,6 +8,10 @@ export const DICTIONARY: Record<string, { pt: string; en: string }> = {
   'About Us': { pt: 'Sobre nós', en: 'About us' },
   'Sobre': { pt: 'Sobre nós', en: 'About us' },
   'Sobre Nós': { pt: 'Sobre nós', en: 'About us' },
+  'Energia': { pt: 'Energia', en: 'Energy' },
+  'Energy': { pt: 'Energia', en: 'Energy' },
+  'Engenharia': { pt: 'Engenharia', en: 'Engineering' },
+  'Engineering': { pt: 'Engenharia', en: 'Engineering' },
   'Service': { pt: 'Serviços', en: 'Services' },
   'Services': { pt: 'Serviços', en: 'Services' },
   'Serviço': { pt: 'Serviços', en: 'Services' },
@@ -101,7 +105,6 @@ export const DICTIONARY: Record<string, { pt: string; en: string }> = {
     pt: 'É assim que queremos construir a nossa história: um projecto, um cliente e uma relação de confiança de cada vez.',
     en: 'This is how we want to build our history: one project, one client, and one relationship of trust at a time.'
   },
-  'Engenharia': { pt: 'Engenharia', en: 'Engineering' },
   'Solar & Híbrido': { pt: 'Solar e híbrido', en: 'Solar & hybrid' },
 
   // Soluções / What We Deliver Section

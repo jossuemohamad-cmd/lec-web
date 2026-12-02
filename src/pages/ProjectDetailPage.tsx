@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { projectsData, type ProjectDetail } from '../data/projectsData';
+import { useSiteContent } from '../context/ContentContext';
 
 interface ProjectDetailPageProps {
   projectId: string;
@@ -14,10 +15,11 @@ export function ProjectDetailPage({
   onSelectProject
 }: ProjectDetailPageProps) {
   const { lang, t } = useLanguage();
+  const { projectsMap } = useSiteContent();
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
 
   // Fallback to skm-engineering if project not found
-  const project: ProjectDetail = projectsData[projectId] || projectsData['skm-engineering'];
+  const project: ProjectDetail = projectsMap[projectId] || projectsData[projectId] || projectsData['skm-engineering'];
 
   // Scroll to top when project changes
   useEffect(() => {
@@ -63,10 +65,10 @@ export function ProjectDetailPage({
             alt={project.title}
             width={1920}
             height={936}
-            className="object-cover object-center w-full h-full scale-105 filter blur-[1px] brightness-75"
+            className="object-cover object-center w-full h-full"
             src={project.coverImage}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f0f]/85 via-[#0f0f0f]/75 to-[#0f0f0f]/95"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f0f]/55 via-[#0f0f0f]/40 to-[#0f0f0f]/75"></div>
         </div>
 
         <div className="relative z-10 py-12 lg:py-20 xl:py-24">
@@ -301,12 +303,12 @@ export function ProjectDetailPage({
                 <div
                   key={idx}
                   onClick={() => setActiveImageIndex(idx)}
-                  className="group relative rounded-2xl overflow-hidden shadow-md bg-darker aspect-[4/3] cursor-pointer border border-gray-100 hover:shadow-xl transition-all"
+                  className="group relative rounded-2xl overflow-hidden shadow-md bg-darker aspect-[4/3] cursor-pointer border border-gray-100"
                 >
                   <img
                     alt={lang === 'pt' ? photo.caption : photo.captionEn}
                     src={photo.src}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
                     <p className="text-xs text-white font-medium line-clamp-2">

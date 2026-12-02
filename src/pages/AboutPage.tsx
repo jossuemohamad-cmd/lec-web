@@ -1,4 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext';
+import { useSiteContent } from '../context/ContentContext';
+import { DynamicSections } from '../components/DynamicSections';
 
 interface AboutPageProps {
   onNavigate: (page: string) => void;
@@ -8,6 +10,7 @@ interface AboutPageProps {
 export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
   void onOpenQuote;
   const { t } = useLanguage();
+  const { banners, sectionImages } = useSiteContent();
 
   return (
     <div>
@@ -19,7 +22,7 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
             width={1920}
             height={936}
             className="object-cover object-top w-full h-full"
-            src="/lecasu/hero-energy-v2.jpg"
+            src={banners.about || "/lecasu/hero-energy-v2.jpg"}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f0f]/45 via-[#0f0f0f]/35 to-[#0f0f0f]/55"></div>
         </div>
@@ -62,13 +65,13 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
                 {/* Lado Esquerdo (50%) — Imagem esticada na altura do texto */}
                 <div className="column-12 lg:column-6 flex flex-col">
                   <div className="reveal-item reveal-delay-100 relative w-full h-full flex flex-col flex-1 max-w-lg lg:max-w-none mx-auto">
-                    <div className="relative w-full h-full min-h-[380px] lg:min-h-0 rounded-2xl overflow-hidden shadow-xl border-b-6 border-primary group flex-1">
+                    <div className="relative w-full h-full min-h-[380px] lg:min-h-0 rounded-2xl overflow-hidden shadow-xl group flex-1">
                       <img
                         alt="LECASU Off-Grid Modular Solar Installation"
                         width={700}
                         height={700}
                         className="absolute inset-0 w-full h-full object-cover object-center"
-                        src="/lecasu/incubox-site.jpeg"
+                        src={sectionImages.aboutTeam || "/lecasu/incubox-site.jpeg"}
                       />
                     </div>
                   </div>
@@ -240,7 +243,7 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
                 {/* Lado Direito (50%) — Imagem esticada com botão de vídeo */}
                 <div className="column-12 lg:column-6 flex flex-col">
                   <div className="reveal-item reveal-delay-300 relative w-full h-full flex flex-col flex-1 max-w-lg lg:max-w-none mx-auto">
-                    <div className="relative w-full h-full min-h-[380px] lg:min-h-0 rounded-2xl overflow-hidden shadow-xl border-b-6 border-primary group flex-1">
+                    <div className="relative w-full h-full min-h-[380px] lg:min-h-0 rounded-2xl overflow-hidden shadow-xl group flex-1">
                       <img
                         alt="Modern Solar Residence with Garden"
                         width={966}
@@ -264,7 +267,7 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
                 {/* Lado Esquerdo (50%) — Imagem esticada da Equipa */}
                 <div className="column-12 lg:column-6 flex flex-col">
                   <div className="reveal-item relative w-full h-full flex flex-col flex-1 max-w-lg lg:max-w-none mx-auto">
-                    <div className="relative w-full h-full min-h-[380px] lg:min-h-0 rounded-2xl overflow-hidden shadow-xl border-b-6 border-primary group flex-1">
+                    <div className="relative w-full h-full min-h-[380px] lg:min-h-0 rounded-2xl overflow-hidden shadow-xl group flex-1">
                       <img
                         alt="LECASU Engineering Team on Site"
                         width={800}
@@ -313,6 +316,7 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
             </div>
           </div>
         </section>
+        <DynamicSections pageKey="about" onNavigate={onNavigate} />
       </main>
     </div>
   );
