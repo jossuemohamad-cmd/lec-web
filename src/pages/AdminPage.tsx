@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   LayoutDashboard,
   FileText,
@@ -98,6 +98,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
   const [globalSearch, setGlobalSearch] = useState('');
 
   const [isSaving, setIsSaving] = useState(false);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const hasLoadedOnceRef = useRef(false);
   const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   // Page editor state
@@ -219,6 +221,11 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
   useEffect(() => {
     if (!content) return;
+    if (!hasLoadedOnceRef.current) {
+      hasLoadedOnceRef.current = true;
+    } else {
+      setHasUnsavedChanges(true);
+    }
     try {
       localStorage.setItem('lecasu_dynamic_content', JSON.stringify(content));
       window.dispatchEvent(new Event('lecasu_content_updated'));
@@ -226,6 +233,17 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       // ignore quota
     }
   }, [content]);
+
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [hasUnsavedChanges]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -291,6 +309,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       if (!text.trim().startsWith('<?php')) {
         const data = JSON.parse(text);
         if (res.ok && data.success) {
+          setHasUnsavedChanges(false);
           setSaveMessage({ type: 'success', text: 'Alterações guardadas com sucesso!' });
           return;
         }
@@ -642,7 +661,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       )}
 
       <div className="flex items-center gap-2.5">
-        {saveMessage && (
+        {saveMessage ? (
           <span
             className={`text-xs font-semibold px-3 py-2 rounded-[8px] ${
               saveMessage.type === 'success'
@@ -652,7 +671,11 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
           >
             {saveMessage.text}
           </span>
-        )}
+        ) : hasUnsavedChanges ? (
+          <span className="text-xs font-semibold px-3 py-1.5 rounded-[8px] bg-amber-50 text-amber-800 border border-amber-200">
+            Alterações por guardar
+          </span>
+        ) : null}
 
         {/* Language selector */}
         <div className="relative">
