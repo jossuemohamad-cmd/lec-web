@@ -94,9 +94,8 @@ export function ServiceDetailPage({
         <main className="relative flex flex-col justify-between bg-white">
           <section className="relative w-full py-16 lg:py-24 bg-white">
             <div className="container">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative">
-                  {/* Left Column: Technical Overview & Scope (8 Cols) */}
-                  <div className="lg:col-span-8 flex flex-col gap-10">
+                <div className="max-w-5xl mx-auto">
+                  <div className="flex flex-col gap-10">
                     {/* Visual Cover Container */}
                     <div className="relative aspect-[16/9] w-full rounded-[10px] overflow-hidden bg-gray-100 border border-[#E9E9E9] shadow-sm">
                       <img
@@ -114,9 +113,11 @@ export function ServiceDetailPage({
                       <p className="text-base text-gray-700 leading-relaxed mb-4">
                         {service.overview[lang]}
                       </p>
-                      <p className="text-base text-gray-700 leading-relaxed">
-                        {service.shortDescription[lang][1]}
-                      </p>
+                      {service.shortDescription[lang][1] && (
+                        <p className="text-base text-gray-700 leading-relaxed">
+                          {service.shortDescription[lang][1]}
+                        </p>
+                      )}
                     </div>
 
                     {/* Âmbito de Actuação e Capacidades */}
@@ -169,31 +170,9 @@ export function ServiceDetailPage({
                       </div>
                     </div>
                   </div>
-
-              {/* Right Column: Specifications Sidebar (Sticky Scroll com espaçamento do menu) */}
-              <div className="lg:col-span-4 lg:sticky lg:top-32 z-10">
-                        {/* Card Ficha Técnica */}
-                        <div className="rounded-[10px] border border-[#E9E9E9] bg-white p-6 shadow-sm">
-                          <h3 className="text-lg font-bold text-[#101010] pb-3 border-b border-[#E9E9E9] mb-4">
-                            {lang === 'pt' ? 'Ficha Técnica do Serviço' : 'Service Specifications'}
-                          </h3>
-                          <dl className="space-y-4">
-                            {service.technicalSpecs.map((spec, idx) => (
-                              <div key={idx} className="flex flex-col pb-3 border-b border-[#E9E9E9]/60 last:border-b-0 last:pb-0">
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1">
-                                  {spec.label[lang]}
-                                </dt>
-                                <dd className="text-sm font-bold text-[#101010]">
-                                  {spec.value[lang]}
-                                </dd>
-                              </div>
-                            ))}
-                          </dl>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
+                </div>
+              </div>
+            </section>
               </main>
             </div>
             );

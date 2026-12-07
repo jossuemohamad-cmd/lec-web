@@ -225,13 +225,13 @@ export const DICTIONARY: Record<string, { pt: string; en: string }> = {
   },
   'Consultation': { pt: 'Consulta', en: 'Consultation' },
   'Expert evaluation of your energy needs and site potential.': {
-    pt: 'Avaliação especializada das suas necessidades energéticas e potencial do local.',
-    en: 'Expert evaluation of your energy needs and site potential.'
+    pt: 'Avaliação especializada das necessidades energéticas e potencial do local.',
+    en: 'Expert evaluation of energy needs and site potential.'
   },
   'Custom Design': { pt: 'Projeto personalizado', en: 'Custom design' },
   'Precision engineering blueprints tailored to your property.': {
-    pt: 'Projetos de engenharia de precisão adaptados às características da sua propriedade.',
-    en: 'Precision engineering blueprints tailored to your property.'
+    pt: 'Projetos de engenharia de precisão adaptados às características da propriedade.',
+    en: 'Precision engineering blueprints tailored to the property.'
   },
   'Professional Install': { pt: 'Instalação profissional', en: 'Professional install' },
   'Rapid, clean deployment by our certified master technicians.': {

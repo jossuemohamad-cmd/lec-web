@@ -25,7 +25,8 @@ export function ServicePage({ onNavigate, onOpenQuote }: ServicePageProps) {
     'instalacoes-especiais',
     'automacao-controlo',
     'infraestruturas-criticas',
-    'data-centers'
+    'data-centers',
+    'manutencao-assistencia'
   ];
 
   const energyServices = energyServiceIds.map((id) => servicesMap[id]).filter(Boolean);

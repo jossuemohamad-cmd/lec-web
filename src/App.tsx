@@ -1,6 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { useLanguage } from './i18n/LanguageContext';
-import { servicesData } from './data/servicesData';
 import { DynamicSections } from './components/DynamicSections';
 import { useSiteContent } from './context/ContentContext';
 
@@ -17,104 +16,15 @@ const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default:
 const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
 
-function renderServiceIcon(serviceId: string, className = 'size-4') {
-  switch (serviceId) {
-    case 'energia-solar':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-      );
-    case 'sistemas-hibridos':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-        </svg>
-      );
-    case 'armazenamento':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2" y="7" width="16" height="10" rx="2" />
-          <line x1="22" y1="11" x2="22" y2="13" />
-          <line x1="6" y1="12" x2="10" y2="12" />
-          <line x1="8" y1="10" x2="8" y2="14" />
-        </svg>
-      );
-    case 'mini-redes':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2v20M7 7h10M5 12h14M8 17h8M4 22l8-20 8 20" />
-        </svg>
-      );
-    case 'eficiencia-energetica':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z" />
-          <path d="M9 21h6" />
-        </svg>
-      );
-    case 'engenharia-electrica':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-        </svg>
-      );
-    case 'instalacoes-especiais':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="2" />
-          <path d="M9 9h6v6H9z" />
-          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
-        </svg>
-      );
-    case 'automacao-controlo':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-        </svg>
-      );
-    case 'infraestruturas-criticas':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <path d="M12 8v5M12 16h.01" />
-        </svg>
-      );
-    case 'data-centers':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2" y="2" width="20" height="8" rx="2" />
-          <rect x="2" y="14" width="20" height="8" rx="2" />
-          <line x1="6" y1="6" x2="6.01" y2="6" strokeWidth={2.5} />
-          <line x1="6" y1="18" x2="6.01" y2="18" strokeWidth={2.5} />
-        </svg>
-      );
-    default:
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 8v8M8 12h8" />
-        </svg>
-      );
-  }
-}
-
 export function App() {
   // Flag para colocar o site em manutenção
   const isMaintenanceMode = false;
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileEnergyOpen, setMobileEnergyOpen] = useState(false);
-  const [mobileEngOpen, setMobileEngOpen] = useState(false);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const { lang, toggleLanguage, t } = useLanguage();
   const { hero, banners, sectionImages, blogPosts, contacts, footer } = useSiteContent();
   const hasPublishedBlogPosts = blogPosts.some((p) => p.published);
-
-  const energyServices = Object.values(servicesData).filter((s) => s.divisionCode === '01');
-  const engineeringServices = Object.values(servicesData).filter((s) => s.divisionCode === '02');
 
   // Router state
   const [currentPage, setCurrentPage] = useState<string>('home');
@@ -392,112 +302,16 @@ export function App() {
                   </button>
                 </li>
 
-                {/* Energia with Dropdown */}
-                <li className="relative group/energy">
+                {/* Serviços */}
+                <li className="relative">
                   <button
-                    onClick={() => navigateTo('energy')}
-                    className={`relative flex items-center gap-1.5 px-3.5 py-2 justify-between text-base font-medium rounded-lg transition-colors duration-200 cursor-pointer ${currentPage === 'energy' ? 'text-primary' : 'text-white hover:text-primary'
+                    type="button"
+                    onClick={() => navigateTo('service')}
+                    className={`relative flex items-center justify-center min-w-[88px] px-3 py-2 text-base font-medium rounded-lg transition-colors duration-200 cursor-pointer ${['service', 'service-detail', 'energy', 'engineering'].includes(currentPage) ? 'text-primary' : 'text-white hover:text-primary'
                       }`}
                   >
-                    <span>{lang === 'pt' ? 'Energia' : 'Energy'}</span>
-                    <svg
-                      className="size-3.5 text-white/60 transition-transform duration-200 group-hover/energy:rotate-180 group-hover/energy:text-primary"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
+                    {t('Services')}
                   </button>
-
-                  {/* Dropdown Menu - Ajustado na borda do menu */}
-                  <div className="absolute left-1/2 -translate-x-1/2 top-full pt-4 lg:pt-[18px] w-80 invisible opacity-0 translate-y-1 group-hover/energy:visible group-hover/energy:opacity-100 group-hover/energy:translate-y-0 transition-all duration-200 pointer-events-none group-hover/energy:pointer-events-auto z-50">
-                    <div className="bg-[#12161a]/98 backdrop-blur-2xl border border-white/15 rounded-[10px] p-[10px] shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
-                      <div className="space-y-1">
-                        {energyServices.map((item) => (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => navigateTo('service-detail', item.id)}
-                            className="w-full flex items-center gap-3 px-3 py-2 text-sm text-left text-white/90 hover:text-white hover:bg-white/10 rounded-[8px] transition-colors group/item cursor-pointer"
-                          >
-                            <span className="size-8 rounded-[8px] bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-[#FF8200] group-hover/item:border-[#FF8200]/50 group-hover/item:bg-[#FF8200]/10 transition-colors">
-                              {renderServiceIcon(item.id, 'size-4')}
-                            </span>
-                            <span className="font-medium flex-1">{lang === 'pt' ? item.title.pt : item.title.en}</span>
-                            <svg className="size-3 text-white/30 group-hover/item:text-primary group-hover/item:translate-x-0.5 transition-all shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                            </svg>
-                          </button>
-                        ))}
-                      </div>
-                      <div className="mt-2 pt-2 border-t border-white/10">
-                        <button
-                          type="button"
-                          onClick={() => navigateTo('energy')}
-                          className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-[#FF8200] hover:text-[#FFAA42] hover:bg-white/5 rounded-[6px] transition-colors cursor-pointer"
-                        >
-                          <span>{lang === 'pt' ? 'Ver toda a divisão Energia' : 'View all Energy division'}</span>
-                          <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                {/* Engenharia with Dropdown */}
-                <li className="relative group/eng">
-                  <button
-                    onClick={() => navigateTo('engineering')}
-                    className={`relative flex items-center gap-1.5 px-3.5 py-2 justify-between text-base font-medium rounded-lg transition-colors duration-200 cursor-pointer ${currentPage === 'engineering' ? 'text-primary' : 'text-white hover:text-primary'
-                      }`}
-                  >
-                    <span>{lang === 'pt' ? 'Engenharia' : 'Engineering'}</span>
-                    <svg
-                      className="size-3.5 text-white/60 transition-transform duration-200 group-hover/eng:rotate-180 group-hover/eng:text-primary"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-
-                  {/* Dropdown Menu - Ajustado na borda do menu */}
-                  <div className="absolute left-1/2 -translate-x-1/2 top-full pt-4 lg:pt-[18px] w-80 invisible opacity-0 translate-y-1 group-hover/eng:visible group-hover/eng:opacity-100 group-hover/eng:translate-y-0 transition-all duration-200 pointer-events-none group-hover/eng:pointer-events-auto z-50">
-                    <div className="bg-[#12161a]/98 backdrop-blur-2xl border border-white/15 rounded-[10px] p-[10px] shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
-                      <div className="space-y-1">
-                        {engineeringServices.map((item) => (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => navigateTo('service-detail', item.id)}
-                            className="w-full flex items-center gap-3 px-3 py-2 text-sm text-left text-white/90 hover:text-white hover:bg-white/10 rounded-[8px] transition-colors group/item cursor-pointer"
-                          >
-                            <span className="size-8 rounded-[8px] bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-[#4B83CC] group-hover/item:border-[#4B83CC]/50 group-hover/item:bg-[#0F294A]/30 transition-colors">
-                              {renderServiceIcon(item.id, 'size-4')}
-                            </span>
-                            <span className="font-medium flex-1">{lang === 'pt' ? item.title.pt : item.title.en}</span>
-                            <svg className="size-3 text-white/30 group-hover/item:text-primary group-hover/item:translate-x-0.5 transition-all shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                            </svg>
-                          </button>
-                        ))}
-                      </div>
-                      <div className="mt-2 pt-2 border-t border-white/10">
-                        <button
-                          type="button"
-                          onClick={() => navigateTo('engineering')}
-                          className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-[#4B83CC] hover:text-[#7BA6DE] hover:bg-white/5 rounded-[6px] transition-colors cursor-pointer"
-                        >
-                          <span>{lang === 'pt' ? 'Ver toda a divisão Engenharia' : 'View all Engineering division'}</span>
-                          <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
                 </li>
 
                 {/* Projectos */}
@@ -621,94 +435,14 @@ export function App() {
                 {t('About Us')}
               </button>
             </li>
-            {/* Energia */}
+            {/* Serviços */}
             <li>
-              <div className="flex items-center justify-between">
-                <button
-                  onClick={() => navigateTo('energy')}
-                  className={`py-2 font-medium ${currentPage === 'energy' ? 'text-primary' : 'text-white hover:text-primary'}`}
-                >
-                  {lang === 'pt' ? 'Energia' : 'Energy'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMobileEnergyOpen(!mobileEnergyOpen)}
-                  className="p-2 text-white/60 hover:text-white cursor-pointer"
-                  aria-label="Expandir Energia"
-                >
-                  <svg className={`size-4 transition-transform duration-200 ${mobileEnergyOpen ? 'rotate-180 text-primary' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-              </div>
-              {mobileEnergyOpen && (
-                <ul className="pl-3 border-l border-white/10 space-y-1.5 my-1.5">
-                  {energyServices.map((item) => (
-                    <li key={item.id}>
-                      <button
-                        onClick={() => navigateTo('service-detail', item.id)}
-                        className={`w-full flex items-center gap-2.5 py-1.5 text-sm ${selectedServiceId === item.id && currentPage === 'service-detail' ? 'text-primary font-medium' : 'text-white/75 hover:text-white'}`}
-                      >
-                        <span className="shrink-0 text-[#FF8200]">{renderServiceIcon(item.id, 'size-3.5')}</span>
-                        <span>{lang === 'pt' ? item.title.pt : item.title.en}</span>
-                      </button>
-                    </li>
-                  ))}
-                  <li>
-                    <button
-                      onClick={() => navigateTo('energy')}
-                      className="w-full text-left py-1.5 text-xs text-[#FF8200] font-semibold hover:underline"
-                    >
-                      {lang === 'pt' ? 'Ver toda a divisão Energia →' : 'View all Energy solutions →'}
-                    </button>
-                  </li>
-                </ul>
-              )}
-            </li>
-
-            {/* Engenharia */}
-            <li>
-              <div className="flex items-center justify-between">
-                <button
-                  onClick={() => navigateTo('engineering')}
-                  className={`py-2 font-medium ${currentPage === 'engineering' ? 'text-primary' : 'text-white hover:text-primary'}`}
-                >
-                  {lang === 'pt' ? 'Engenharia' : 'Engineering'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMobileEngOpen(!mobileEngOpen)}
-                  className="p-2 text-white/60 hover:text-white cursor-pointer"
-                  aria-label="Expandir Engenharia"
-                >
-                  <svg className={`size-4 transition-transform duration-200 ${mobileEngOpen ? 'rotate-180 text-primary' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-              </div>
-              {mobileEngOpen && (
-                <ul className="pl-3 border-l border-white/10 space-y-1.5 my-1.5">
-                  {engineeringServices.map((item) => (
-                    <li key={item.id}>
-                      <button
-                        onClick={() => navigateTo('service-detail', item.id)}
-                        className={`w-full flex items-center gap-2.5 py-1.5 text-sm ${selectedServiceId === item.id && currentPage === 'service-detail' ? 'text-primary font-medium' : 'text-white/75 hover:text-white'}`}
-                      >
-                        <span className="shrink-0 text-[#4B83CC]">{renderServiceIcon(item.id, 'size-3.5')}</span>
-                        <span>{lang === 'pt' ? item.title.pt : item.title.en}</span>
-                      </button>
-                    </li>
-                  ))}
-                  <li>
-                    <button
-                      onClick={() => navigateTo('engineering')}
-                      className="w-full text-left py-1.5 text-xs text-[#4B83CC] font-semibold hover:underline"
-                    >
-                      {lang === 'pt' ? 'Ver toda a divisão Engenharia →' : 'View all Engineering solutions →'}
-                    </button>
-                  </li>
-                </ul>
-              )}
+              <button
+                onClick={() => navigateTo('service')}
+                className={`w-full text-left py-2 font-medium ${['service', 'service-detail', 'energy', 'engineering'].includes(currentPage) ? 'text-primary' : 'text-white hover:text-primary'}`}
+              >
+                {t('Services')}
+              </button>
             </li>
             <li>
               <button
@@ -945,38 +679,9 @@ export function App() {
               <div className="section-content relative">
                 <div className="container">
                   <div className="row items-stretch gy-10 lg:gy-0">
-                    {/* Lado Esquerdo (50%) — Imagem alinhada com a altura do texto de cima a baixo */}
-                    <div className="column-12 lg:column-6 flex flex-col">
-                      <div className="reveal-item reveal-delay-100 relative w-full h-full flex flex-col flex-1 max-w-lg lg:max-w-none mx-auto">
-                        <div className="relative w-full h-full min-h-[380px] lg:min-h-0 rounded-3xl overflow-hidden shadow-xl group flex-1">
-                          <img
-                            alt="LECASU Soluções de Energia e Engenharia Eléctrica"
-                            width={700}
-                            height={700}
-                            className="absolute inset-0 w-full h-full object-cover object-center"
-                            src={sectionImages.aboutTeam || "/lecasu/incubox-site.jpeg"}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none"></div>
-
-                          {/* Badge de destaque na base da imagem */}
-                          <div className="absolute bottom-6 left-6 z-20 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E9E9E9] shadow-xl flex items-center gap-3.5">
-                            <div className="bg-[#101010] rounded-xl size-11 sm:size-12 flex items-center justify-center text-white shadow-md shrink-0">
-                              <svg viewBox="0 0 24 24" className="size-6 fill-current">
-                                <path d="M12 2L14.5 7H9.5L12 2ZM4 11H8V15H3.5L4 11ZM10 11H14V15H10V11ZM16 11H20L20.5 15H16V11ZM2 17H7.5L7 21H1.5L2 17ZM9.5 17H14.5L14.5 21H9.5V17ZM16.5 17H22L22.5 21H17L16.5 17Z" />
-                              </svg>
-                            </div>
-                            <div>
-                              <div className="text-[0.7rem] font-bold tracking-wider text-gray-500">{t('Engenharia')}</div>
-                              <div className="font-bold text-darker text-base">{t('Solar & Híbrido')}</div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Lado Direito (50%) — Quem Somos */}
-                    <div className="column-12 lg:column-6 flex flex-col justify-between">
-                      <div className="reveal-item reveal-delay-200 lg:ps-8 xl:ps-12 flex flex-col justify-between h-full">
+                    {/* Quem Somos — Largura Total */}
+                    <div className="column-12 flex flex-col justify-between">
+                      <div className="reveal-item reveal-delay-200 flex flex-col justify-between h-full">
                         <div>
                           <div className="text-[#101010] font-bold text-sm tracking-wider mb-2">{t('Quem Somos')}</div>
                           <h2 className="text-2xl sm:text-3xl lg:text-4xl leading-[1.2] font-bold text-darker mb-6 text-pretty">
@@ -1028,19 +733,13 @@ export function App() {
               <div className="section-content relative">
                 <div className="container">
                   <div className="row items-stretch gy-8 mb-16">
-                    <div className="column-12 lg:column-6 flex flex-col justify-between">
-                      <div className="reveal-item reveal-delay-100 flex flex-col h-full justify-between lg:pe-8 xl:pe-12">
-                        <div className="mb-8 xl:mb-12">
+                    <div className="column-12 lg:column-6 flex flex-col justify-center">
+                      <div className="reveal-item reveal-delay-100 flex flex-col h-full justify-center lg:pe-8 xl:pe-12">
+                        <div>
                           <div className="text-white/80 font-semibold text-sm tracking-wider mb-2">{t('What We Deliver')}</div>
                           <h2 className="text-3xl lg:text-4xl xl:text-5xl leading-[1.167] font-bold text-white mb-4 xl:mb-6 text-pretty">
                             {t('Engineered for Maximum Energy Reliability')}
                           </h2>
-                        </div>
-                        <div className="bg-[#101010] p-8 sm:p-10 rounded-2xl mt-auto flex gap-6 shadow-xl border border-white/10">
-                          <div className="w-1 bg-[#FFFFFF] shrink-0 rounded-full"></div>
-                          <blockquote className="text-lg sm:text-xl 2xl:text-2xl leading-snug text-white">
-                            {t('Decarbonization requires balance between legacy systems and emerging technologies. Between the environment and business economies.')}
-                          </blockquote>
                         </div>
                       </div>
                     </div>
@@ -1074,14 +773,6 @@ export function App() {
                             : 'Clean power production and storage with solar photovoltaic arrays, hybrid architectures, and battery systems.'}
                         </p>
 
-                        {/* Imagem */}
-                        <div className="relative aspect-[16/9] w-full rounded-[8px] overflow-hidden bg-gray-100 mb-5">
-                          <img
-                            src={sectionImages.cardEnergy || "/lecasu/card-energy-solutions-v2.jpg"}
-                            alt="Energy Solutions - LECASU"
-                            className="w-full h-full object-cover object-center"
-                          />
-                        </div>
                       </div>
 
                       {/* Botão de Ação */}
@@ -1109,14 +800,6 @@ export function App() {
                             : 'Advanced electrical engineering, industrial automation, critical power systems, and mission-critical facilities.'}
                         </p>
 
-                        {/* Imagem */}
-                        <div className="relative aspect-[16/9] w-full rounded-[8px] overflow-hidden bg-gray-100 mb-5">
-                          <img
-                            src={sectionImages.cardEngineering || "/lecasu/card-engineering-solutions-v2.jpg"}
-                            alt="Engineering Solutions - LECASU"
-                            className="w-full h-full object-cover object-center"
-                          />
-                        </div>
                       </div>
 
                       {/* Botão de Ação */}

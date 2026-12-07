@@ -17,7 +17,8 @@ export function EngineeringPage({ onNavigate, onOpenQuote }: EngineeringPageProp
     'instalacoes-especiais',
     'automacao-controlo',
     'infraestruturas-criticas',
-    'data-centers'
+    'data-centers',
+    'manutencao-assistencia'
   ];
 
   const engineeringServices = engineeringServiceIds.map((id) => servicesMap[id]).filter(Boolean);

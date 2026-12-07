@@ -10,7 +10,7 @@ interface AboutPageProps {
 export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
   void onOpenQuote;
   const { t } = useLanguage();
-  const { banners, sectionImages } = useSiteContent();
+  const { banners } = useSiteContent();
 
   return (
     <div>
@@ -62,24 +62,9 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
           <div className="section-content relative">
             <div className="container">
               <div className="row items-stretch gy-8">
-                {/* Lado Esquerdo (50%) — Imagem esticada na altura do texto */}
-                <div className="column-12 lg:column-6 flex flex-col">
-                  <div className="reveal-item reveal-delay-100 relative w-full h-full flex flex-col flex-1 max-w-lg lg:max-w-none mx-auto">
-                    <div className="relative w-full h-full min-h-[380px] lg:min-h-0 rounded-2xl overflow-hidden shadow-xl group flex-1">
-                      <img
-                        alt="LECASU Off-Grid Modular Solar Installation"
-                        width={700}
-                        height={700}
-                        className="absolute inset-0 w-full h-full object-cover object-center"
-                        src={sectionImages.aboutTeam || "/lecasu/incubox-site.jpeg"}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Lado Direito (50%) — Texto com espaçamento uniforme */}
-                <div className="column-12 lg:column-6 flex flex-col justify-between">
-                  <div className="reveal-item reveal-delay-200 lg:ps-8 xl:ps-12 flex flex-col justify-between h-full">
+                {/* Quem Somos — Largura Total */}
+                <div className="column-12 flex flex-col justify-between">
+                  <div className="reveal-item reveal-delay-200 flex flex-col justify-between h-full">
                     <div>
                       <div className="text-primary font-semibold text-sm tracking-wider mb-2">{t('Quem Somos')}</div>
                       <h2 className="text-3xl lg:text-4xl xl:text-5xl leading-[1.167] font-bold text-darker mb-6 text-pretty">
@@ -124,11 +109,11 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
             </div>
           </div>
 
-          {/* 4 Stat Cards */}
+          {/* 2 Stat Cards */}
           <div className="section-content relative mt-16 xl:mt-24">
             <div className="container">
               <div className="justify-between row gy-6">
-                <div className="sm:column-6 lg:column-3">
+                <div className="sm:column-6 lg:column-6">
                   <div className="reveal-item group border border-b-4 bg-white border-primary/50 transition-all p-6 rounded-2xl shadow-sm h-full">
                     <div className="text-darker transition-colors font-semibold text-5xl/[1.1] mb-5">
                       <span className="tabular-nums inline-block">25+</span>
@@ -142,21 +127,7 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
                   </div>
                 </div>
 
-                <div className="sm:column-6 lg:column-3">
-                  <div className="reveal-item group border border-b-4 bg-white border-primary/50 transition-all p-6 rounded-2xl shadow-sm h-full">
-                    <div className="text-darker transition-colors font-semibold text-5xl/[1.1] mb-5">
-                      <span className="tabular-nums inline-block">12+</span>
-                    </div>
-                    <h5 className="text-dark transition-colors font-semibold text-xl/relaxed mb-3">
-                      {t('Hybrid & Off-Grid Specialists')}
-                    </h5>
-                    <p className="text-body transition-colors text-base/snug">
-                      {t('Dedicated engineering team specialized in solar PV, battery storage, and diesel generator synchronisation.')}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="sm:column-6 lg:column-3">
+                <div className="sm:column-6 lg:column-6">
                   <div className="reveal-item group border border-b-4 bg-white border-primary/50 transition-all p-6 rounded-2xl shadow-sm h-full">
                     <div className="text-darker transition-colors font-semibold text-5xl/[1.1] mb-5">
                       <span className="tabular-nums inline-block">4+</span>
@@ -166,20 +137,6 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
                     </h5>
                     <p className="text-body transition-colors text-base/snug">
                       {t('Active operations and deployed infrastructure in Maputo, Cabo Delgado, Nampula, and Niassa provinces.')}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="sm:column-6 lg:column-3">
-                  <div className="reveal-item group border border-b-4 bg-white border-primary/50 transition-all p-6 rounded-2xl shadow-sm h-full">
-                    <div className="text-darker transition-colors font-semibold text-5xl/[1.1] mb-5">
-                      <span className="tabular-nums inline-block">100%</span>
-                    </div>
-                    <h5 className="text-dark transition-colors font-semibold text-xl/relaxed mb-3">
-                      {t('Engineering Rigor')}
-                    </h5>
-                    <p className="text-body transition-colors text-base/snug">
-                      {t('Full single-line design, protective relays, live telemetry, and proactive preventative maintenance.')}
                     </p>
                   </div>
                 </div>
@@ -194,9 +151,9 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
             <div className="container">
               <div className="row items-stretch gy-8">
                 {/* Lado Esquerdo (50%) — Texto */}
-                <div className="column-12 lg:column-6 flex flex-col justify-between">
-                  <div className="reveal-item reveal-delay-100 text-block lg:pe-8 xl:pe-12 flex flex-col justify-between h-full">
-                    <div className="mb-6">
+                <div className="column-12 lg:column-6 flex flex-col justify-center">
+                  <div className="reveal-item reveal-delay-100 text-block lg:pe-8 xl:pe-12 flex flex-col justify-center h-full">
+                    <div>
                       <div className="mb-3 text-sm/4.25 font-semibold text-primary tracking-wider">{t('Our Value')}</div>
                       <h2 className="mb-4 text-darker text-3xl lg:text-4xl xl:text-5xl leading-tight font-bold text-pretty">
                         {t('Aligning technology with business strategy.')}
@@ -204,38 +161,6 @@ export function AboutPage({ onNavigate, onOpenQuote }: AboutPageProps) {
                       <p className="text-base/relaxed text-body text-pretty">
                         {t("LECASU was founded to bridge Africa's energy deficit through robust engineering. We design systems that withstand demanding climates, grid volatility, and remote terrain, providing long-term reliability for enterprises and communities.")}
                       </p>
-                    </div>
-
-                    <div className="flex flex-col gap-4">
-                      <div className="flex gap-3">
-                        <svg viewBox="0 0 24 24" className="size-5.5 mt-1 shrink-0 fill-primary">
-                          <path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10c5.523 0 10-4.477 10-10v0c-0.006-5.52-4.48-9.994-9.999-10h-0.001zM16.737 9.676l-5.5 6c-0.183 0.2-0.446 0.324-0.737 0.324s-0.554-0.125-0.737-0.324l-0.001-0.001-2.5-2.727c-0.163-0.177-0.263-0.415-0.263-0.676 0-0.552 0.448-1 1-1 0.291 0 0.554 0.125 0.737 0.324l0.001 0.001 1.763 1.923 4.763-5.196c0.183-0.2 0.446-0.324 0.737-0.324 0.552 0 1 0.448 1 1 0 0.261-0.1 0.498-0.264 0.677l0.001-0.001z"></path>
-                        </svg>
-                        <div>
-                          <h5 className="text-darker font-semibold text-lg leading-tight mb-1">{t('Our Vision')}</h5>
-                          <p className="text-sm/relaxed text-body">{t('Become a leading energy infrastructure company in Africa, powering sustainable industrialization and community resilience.')}</p>
-                        </div>
-                      </div>
-
-                      <div className="flex gap-3">
-                        <svg viewBox="0 0 24 24" className="size-5.5 mt-1 shrink-0 fill-primary">
-                          <path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10c5.523 0 10-4.477 10-10v0c-0.006-5.52-4.48-9.994-9.999-10h-0.001zM16.737 9.676l-5.5 6c-0.183 0.2-0.446 0.324-0.737 0.324s-0.554-0.125-0.737-0.324l-0.001-0.001-2.5-2.727c-0.163-0.177-0.263-0.415-0.263-0.676 0-0.552 0.448-1 1-1 0.291 0 0.554 0.125 0.737 0.324l0.001 0.001 1.763 1.923 4.763-5.196c0.183-0.2 0.446-0.324 0.737-0.324 0.552 0 1 0.448 1 1 0 0.261-0.1 0.498-0.264 0.677l0.001-0.001z"></path>
-                        </svg>
-                        <div>
-                          <h5 className="text-darker font-semibold text-lg leading-tight mb-1">{t('Our Mission')}</h5>
-                          <p className="text-sm/relaxed text-body">{t('Deliver reliable and sustainable energy solutions tailored for African conditions through one accountable engineering partner.')}</p>
-                        </div>
-                      </div>
-
-                      <div className="flex gap-3">
-                        <svg viewBox="0 0 24 24" className="size-5.5 mt-1 shrink-0 fill-primary">
-                          <path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10c5.523 0 10-4.477 10-10v0c-0.006-5.52-4.48-9.994-9.999-10h-0.001zM16.737 9.676l-5.5 6c-0.183 0.2-0.446 0.324-0.737 0.324s-0.554-0.125-0.737-0.324l-0.001-0.001-2.5-2.727c-0.163-0.177-0.263-0.415-0.263-0.676 0-0.552 0.448-1 1-1 0.291 0 0.554 0.125 0.737 0.324l0.001 0.001 1.763 1.923 4.763-5.196c0.183-0.2 0.446-0.324 0.737-0.324 0.552 0 1 0.448 1 1 0 0.261-0.1 0.498-0.264 0.677l0.001-0.001z"></path>
-                        </svg>
-                        <div>
-                          <h5 className="text-darker font-semibold text-lg leading-tight mb-1">{t('Our Motto')}</h5>
-                          <p className="text-sm/relaxed text-body">{t('Engineering Excellence, Reliability & Performance, Innovation, and Uncompromising Commitment to Africa.')}</p>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
